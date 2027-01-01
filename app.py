@@ -14,7 +14,19 @@ y_werte = [0.0, 0.46, 24.72, -5.06, -45.84, -216.05, -152.77, 5715.77, 5321.56]
 z_werte = [0.0, 0.38, -9.58, 10.60, -25.24, 111.16, 111.16, -6600.00, 4583.07]
 farben = ["gold"] * 9
 
-# Logarithmische Skalierung, damit innere und äußere Galaxien gleichzeitig sichtbar sind
+# Verhindert, dass sich benachbarte Namen überlappen
+text_positionen = [
+    "bottom left",   # Andromeda (M31) -> Name nach unten links
+    "top right",     # Dreieck (M33) -> Name nach oben rechts
+    "top center",    # Whirlpool (M51)
+    "top center",    # Sombrero (M104)
+    "top center",    # M87
+    "top left",      # NGC 4889 -> Name nach oben links
+    "bottom right",  # NGC 4874 -> Name nach unten rechts
+    "top center",    # EGSY8p7
+    "top center"     # GN-z11
+]
+
 def skaliere(werte):
     return [math.copysign(math.log10(1 + abs(w)), w) for w in werte]
 
@@ -24,9 +36,10 @@ fig = go.Figure(data=[go.Scatter3d(
     z=skaliere(z_werte),
     mode="markers+text",
     text=namen,
+    textposition=text_positionen,
     customdata=list(zip(x_werte, y_werte, z_werte)),
     hovertemplate="<b>%{text}</b><br>Echte Koordinaten (Mio. Lj.):<br>X: %{customdata[0]}<br>Y: %{customdata[1]}<br>Z: %{customdata[2]}<extra></extra>",
-    marker=dict(size=8, color=farben)
+    marker=dict(size=7, color=farben)
 )])
 
 fig.update_layout(
@@ -39,4 +52,5 @@ fig.update_layout(
     )
 )
 st.plotly_chart(fig, width="stretch")
+
 
